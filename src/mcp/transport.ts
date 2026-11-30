@@ -1,5 +1,4 @@
 
-import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createDoorReadyMcpServer } from "./server.js";
@@ -9,7 +8,7 @@ export async function handleMcpRequest(
   res: Response
 ) {
   const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: () => randomUUID()
+    sessionIdGenerator: undefined
   });
 
   const server = createDoorReadyMcpServer();
@@ -32,3 +31,4 @@ export async function handleMcpRequest(
     }
   }
 }
+
